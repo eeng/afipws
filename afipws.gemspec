@@ -23,7 +23,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'guard-rspec'
   s.add_development_dependency 'pry'
   s.add_dependency "builder"
-  s.add_dependency "savon", '~> 2.15.0'
+  s.add_dependency "savon", '~> 2.18.1'
   s.add_dependency "httpclient"
   s.add_dependency "nokogiri"
   s.add_dependency "activesupport"
