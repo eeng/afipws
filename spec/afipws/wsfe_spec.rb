@@ -117,6 +117,21 @@ module Afipws
           rta.size.should == 1
         end
 
+        it 'envía el período asociado de una nota de crédito' do
+          savon.expects(:fecae_solicitar).with(message: has_path(
+            '//FeCAEReq/FeCabReq/CbteTipo' => 3,
+            '//FeCAEReq/FeDetReq/FECAEDetRequest/PeriodoAsoc/FchDesde' => '20110101',
+            '//FeCAEReq/FeDetReq/FECAEDetRequest/PeriodoAsoc/FchHasta' => '20110112'
+          )).returns(fixture('wsfe/fecae_solicitar/autorizacion_1_cbte'))
+
+          ws.autorizar_comprobantes(cbte_tipo: 3, pto_vta: 2, comprobantes: [
+            {
+              cbte_nro: 1, cbte_fch: Date.new(2011, 1, 13),
+              periodo_asoc: { fch_desde: '20110101', fch_hasta: '20110112' }
+            }
+          ])
+        end
+
         it 'con varias alicuotas iva' do
           savon.expects(:fecae_solicitar).with(message: has_path(
             '//FeCAEReq/FeDetReq/FECAEDetRequest[1]/Iva/AlicIva[1]/Id' => 5,
