@@ -30,6 +30,10 @@ Rubocop configuration is in `.rubocop.yml`: line length is limited to 120 charac
 
 Add or update a `*_spec.rb` for every behavior change. Tests must not call live AFIP endpoints: use Savon mocks and XML fixtures via `fixture('service/action/result')`. Cover successful responses, SOAP/HTTP failures, and retry behavior when relevant. Run `mise run test` after fixture or service changes.
 
+## Release Changelog
+
+When preparing a gem release, update `CHANGELOG.md` in the same pull request as the version bump. Review the diff from the previous release tag to the proposed release and add a short entry for the new version. Focus on changes gem users need to know about, including API changes, runtime requirements, production fixes, and any upgrade steps. Verify each bullet against the diff and preserve earlier entries. Merge the release pull request into `master` before tagging the merged release commit.
+
 ## Commit & Pull Request Guidelines
 
 Use short, imperative commit subjects, as in `Add examples`, `Update ruby`, or `Handle Savon::HTTPError`; dependency updates use `Bump <gem> from <old> to <new>`. Keep commits focused. Pull requests should explain the service/API impact, list tests run, link the relevant issue when available, and include sanitized request/response examples when changing SOAP behavior. Never commit production certificates, private keys, or tokens.
